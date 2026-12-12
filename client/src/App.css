@@ -728,3 +728,15 @@ img {
     padding: 16px;
   }
 }
+
+/* ---------- Demo banner ---------- */
+.demo-banner {
+  background: #fff4d6;
+  color: #4a3b00;
+  font-size: 0.85rem;
+  text-align: center;
+  padding: 8px 16px;
+}
+.demo-banner a {
+  font-weight: 600;
+}

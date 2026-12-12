@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router";
-import { api } from "../api";
+import { api, asset } from "../api";
 import { useAccount } from "../context/AccountContext";
 import { FREE_SHIPPING_OVER, money } from "../constants";
 
@@ -51,7 +51,7 @@ export default function ProductDetail() {
   return (
     <div className="detail">
       <div className="detail-image">
-        <img src={product.detailsUrl} alt={product.title.shortTitle} />
+        <img src={asset(product.detailsUrl)} alt={product.title.shortTitle} />
       </div>
       <div className="detail-info">
         <span className="tagline">{product.tagline}</span>

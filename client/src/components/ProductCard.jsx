@@ -1,11 +1,12 @@
 import { Link } from "react-router";
 import { money } from "../constants";
+import { asset } from "../api";
 
 export default function ProductCard({ product }) {
   return (
     <Link to={`/product/${product.id}`} className="product-card">
       <div className="product-image">
-        <img src={product.url} alt={product.title.shortTitle} loading="lazy" />
+        <img src={asset(product.url)} alt={product.title.shortTitle} loading="lazy" />
       </div>
       <span className="tagline">{product.tagline}</span>
       <h3>{product.title.longTitle}</h3>

@@ -1,5 +1,13 @@
+import { mockApi } from "./demo/mockApi";
+
+export const DEMO = import.meta.env.VITE_DEMO === "true";
+
 // Small fetch wrapper: sends the session cookie and turns API errors into exceptions.
-export async function api(path, { method = "GET", body } = {}) {
+// In demo mode, requests go to an in-browser stand-in instead of the server.
+export async function api(path, options = {}) {
+  if (DEMO) return mockApi(path, options);
+
+  const { method = "GET", body } = options;
   const res = await fetch(`/api${path}`, {
     method,
     credentials: "include",
@@ -14,3 +22,7 @@ export async function api(path, { method = "GET", body } = {}) {
   }
   return data;
 }
+
+// Product image paths are stored as "/products/x.svg"; resolve them against
+// the app's base so the build also works from a sub-folder.
+export const asset = path => `${import.meta.env.BASE_URL}${path.replace(/^\//, "")}`;

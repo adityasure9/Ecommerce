@@ -6,6 +6,11 @@ const proxy = { "/api": "http://localhost:8005" };
 
 export default defineConfig({
   plugins: [react()],
-  server: { port: 5173, proxy },
+  server: {
+    port: 5173,
+    proxy,
+    // Demo mode reads the seed catalog from ../server.
+    fs: { allow: [".."] }
+  },
   preview: { port: 5173, proxy }
 });

@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link } from "react-router";
-import { api } from "../api";
+import { api, asset, DEMO } from "../api";
 import { useAccount } from "../context/AccountContext";
 import { FREE_SHIPPING_OVER, money } from "../constants";
 
@@ -55,7 +55,7 @@ export default function Cart() {
         {cart.map(item => (
           <div className="cart-item" key={item.id}>
             <Link to={`/product/${item.id}`} className="cart-thumb">
-              <img src={item.url} alt={item.title.shortTitle} />
+              <img src={asset(item.url)} alt={item.title.shortTitle} />
             </Link>
             <div className="cart-item-info">
               <Link to={`/product/${item.id}`}>
@@ -81,9 +81,13 @@ export default function Cart() {
           Subtotal ({count} {count === 1 ? "item" : "items"}): <strong>{money(subtotal)}</strong>
         </p>
         <button type="button" className="btn btn-yellow" onClick={checkout} disabled={busy}>
-          {busy ? "Redirecting to Stripe…" : "Proceed to checkout"}
+          {busy ? "Placing order…" : "Proceed to checkout"}
         </button>
-        <p className="small muted">You’ll pay on Stripe’s secure page. Test card: 4242 4242 4242 4242.</p>
+        <p className="small muted">
+          {DEMO
+            ? "Demo: payment is simulated. The full app sends you to Stripe Checkout."
+            : "You’ll pay on Stripe’s secure page. Test card: 4242 4242 4242 4242."}
+        </p>
         {error && <p className="status error">{error}</p>}
       </aside>
     </div>

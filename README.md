@@ -2,6 +2,10 @@
 
 A full-stack shopping site built with MongoDB, Express, React and Node.js, with real payments through Stripe Checkout (test mode).
 
+**Live demo:** https://adityasure.netlify.app/shop/
+
+The live demo is a static build of the same React app in demo mode: an in-browser stand-in for the API keeps accounts, carts and orders in your browser's storage, and payment is simulated. Run it locally (below) for the real Express, MongoDB and Stripe flow.
+
 ## Features
 
 - **Accounts:** sign up and sign in. Passwords are hashed with bcrypt; sessions are JWTs in an httpOnly cookie and can be revoked on sign-out.
@@ -39,6 +43,7 @@ client/
   src/components/      Navbar, CategoryBar, ProductCard, Footer
   src/features/        Redux slice for products
   src/context/         signed-in user and cart
+  src/demo/            in-browser API used by the demo build
   public/products/     product images
 ```
 
@@ -88,6 +93,15 @@ You need Node.js 20+ and a MongoDB database (local, or a free MongoDB Atlas clus
    ```
 
 4. Open http://localhost:5173. To test a payment, use card `4242 4242 4242 4242` with any future expiry date and any CVC.
+
+## Demo build
+
+```bash
+cd client
+npm run build:demo
+```
+
+This builds the app with `VITE_DEMO=true` into `client/dist-demo`. It uses hash URLs and relative paths, so the folder can be hosted from any static host or sub-folder.
 
 ## Tests
 

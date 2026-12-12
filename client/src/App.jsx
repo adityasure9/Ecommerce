@@ -13,6 +13,8 @@ import SignUp from "./pages/SignUp";
 import CheckoutSuccess from "./pages/CheckoutSuccess";
 import Orders from "./pages/Orders";
 import NotFound from "./pages/NotFound";
+import DemoBanner from "./components/DemoBanner";
+import { DEMO } from "./api";
 
 export default function App() {
   const dispatch = useDispatch();
@@ -23,6 +25,7 @@ export default function App() {
 
   return (
     <>
+      {DEMO && <DemoBanner />}
       <Navbar />
       <CategoryBar />
       <main className="page">
